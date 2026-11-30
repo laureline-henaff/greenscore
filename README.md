@@ -25,10 +25,10 @@ Le nom résume le sujet de la page : attribuer un **score** de performance **dur
 ```
 .
 ├── index.html         # page principale
-├── style.css          # styles généraux
-├── style2.css         # styles complémentaires
-├── style-menu.css     # navigation et menus déroulants
-├── style-polices.css  # essais de polices (non lié à la page)
+├── base.css           # couleurs, liens, boutons, utilitaires flex
+├── navigation.css     # barre de navigation et menus déroulants
+├── mise-en-page.css   # en-tête, bandeau, images, pied de page
+├── typographie.css    # polices, titres et textes (non lié à la page)
 ├── hero-img.jpg       # image du bandeau d'accueil
 └── img/               # logos, icônes et pictogrammes
 ```
