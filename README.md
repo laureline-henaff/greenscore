@@ -24,7 +24,7 @@ Le nom résume le sujet de la page : attribuer un **score** de performance **dur
 
 ```
 .
-├── ecovadis.html      # page principale
+├── index.html         # page principale
 ├── style.css          # styles généraux
 ├── style2.css         # styles complémentaires
 ├── style-menu.css     # navigation et menus déroulants
@@ -35,7 +35,7 @@ Le nom résume le sujet de la page : attribuer un **score** de performance **dur
 
 ## Lancer le projet
 
-Aucune dépendance : ouvrez `ecovadis.html` dans un navigateur.
+Aucune dépendance : ouvrez `index.html` dans un navigateur.
 
 ---
 
