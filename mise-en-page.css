@@ -116,6 +116,7 @@ footer .row {
 .section > h1:first-child,
 .section > h2:first-child {
     margin: 0 0 32px;
+    font-size: 32px;
 }
 
 .section > h1:first-child + * img,
