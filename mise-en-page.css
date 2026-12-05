@@ -105,3 +105,13 @@ img.reseau {
 footer .row {
     justify-content: space-evenly;
 }
+
+/* Texte justifié pour les longs paragraphes (« Pourquoi EcoVadis ? », « Nos clients ») */
+.justifie {
+    text-align: justify;
+}
+
+/* « Nos clients » : écart entre les deux colonnes */
+.clients {
+    gap: 48px;
+}
