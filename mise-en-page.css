@@ -1,7 +1,13 @@
 footer {
-    margin-top: 3em;
+    margin-top: 0;
+    padding: 48px 0;
     font-size: 0.9em;
     border-radius: 5px;
+}
+
+/* Même écart en haut et en bas du pied de page */
+footer > .flex:first-child img {
+    margin-top: 0;
 }
 
 div {
@@ -61,11 +67,11 @@ a:link{
 }
 
 .vert{
-    background-image: url(/img/green_checkmark.svg);
+    list-style-image: url(img/green_checkmark.svg);
 }
 
 .orange{
-    list-style-image: url(orange_checkmark.svg);
+    list-style-image: url(img/orange_checkmark.svg);
 }
 
 #menuBas li{
@@ -73,8 +79,92 @@ a:link{
 }
 
 #hero{
-    background-image: url(hero-img.jpg);
+    /* Dégradé sombre en haut de l'image pour rendre le titre lisible */
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.4) 25%, rgba(0, 0, 0, 0) 55%), url(hero-img.jpg);
     background-size: cover;
     width: 1600px; 
     height: 857px;
+}
+
+/* Icônes des réseaux sociaux : carrées, sans déformation */
+img.reseau {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Pied de page : même espace entre les 5 colonnes et sur les bords */
+footer .row {
+    justify-content: space-evenly;
+}
+
+/* Texte justifié pour les longs paragraphes (« Pourquoi EcoVadis ? », « Nos clients ») */
+.justifie {
+    text-align: justify;
+}
+
+/* « Nos clients » : écart entre les deux colonnes */
+.clients {
+    gap: 48px;
+}
+
+/* Sections : même rythme sur toute la page
+   48 px en haut et en bas, 32 px sous le titre, pas de marge en trop à la fin */
+.section {
+    padding: 48px 0;
+}
+
+.section > h1:first-child,
+.section > h2:first-child {
+    margin: 0 0 32px;
+    font-size: 32px;
+}
+
+.section > h1:first-child + * img,
+.section > h2:first-child + * img,
+.section > h1:first-child + * > p,
+.section > h2:first-child + * > p,
+.section > h1:first-child + * > * > p:first-child,
+.section > h2:first-child + * > * > p:first-child {
+    margin-top: 0;
+}
+
+.section > :first-child,
+.section > :first-child > :first-child {
+    margin-top: 0;
+}
+
+.section > :last-child,
+.section > :last-child > :last-child,
+.section > :last-child p:last-child,
+.section > :last-child ul:last-child {
+    margin-bottom: 0;
+}
+
+.pourquoi p {
+    margin-bottom: 0;
+}
+
+/* Introduction : 32 px entre le texte, les chiffres clés et le paragraphe suivant */
+.intro > p {
+    margin: 0 0 32px;
+}
+
+.intro img {
+    margin: 0 12px 0 0;
+}
+
+.intro > .flex p {
+    margin-bottom: 0;
+}
+
+.intro > .flex {
+    margin-bottom: 32px;
+}
+
+/* Titre de la page sur l'image d'accueil */
+#hero h1 {
+    margin: 40px 0 0;
+    font-size: 48px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
