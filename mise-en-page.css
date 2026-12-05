@@ -100,3 +100,8 @@ img.reseau {
     height: 48px;
     object-fit: contain;
 }
+
+/* Pied de page : même espace entre les 5 colonnes et sur les bords */
+footer .row {
+    justify-content: space-evenly;
+}
