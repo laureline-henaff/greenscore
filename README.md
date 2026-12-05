@@ -2,6 +2,10 @@
 
 > Une page vitrine en HTML/CSS autour de la notation RSE des entreprises.
 
+![Haut de la page d'accueil : menu sur une ligne et titre « Le standard mondial pour les évaluations RSE » sur une photo de rizières en terrasses](captures/accueil-haut.jpg)
+
+[Voir la capture de la page entière](captures/accueil-complete.jpg)
+
 ## Le projet
 
 **greenscore** est un exercice d'examen HTML/CSS : la reproduction de la page d'accueil (version française) du site d'EcoVadis, plateforme d'évaluation RSE (Responsabilité Sociétale des Entreprises).
