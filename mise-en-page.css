@@ -85,15 +85,6 @@ a:link{
     height: 857px;
 }
 
-/* Zone verte « Prêt(e) à commencer ? » : même écart en haut et en bas */
-.cta {
-    padding: 48px 0;
-}
-
-.cta h2 {
-    margin-top: 0;
-}
-
 /* Icônes des réseaux sociaux : carrées, sans déformation */
 img.reseau {
     width: 48px;
@@ -116,19 +107,55 @@ footer .row {
     gap: 48px;
 }
 
-/* « Pourquoi EcoVadis ? » : 48 px en haut et en bas, 32 px sous le titre */
-.pourquoi {
+/* Sections : même rythme sur toute la page
+   48 px en haut et en bas, 32 px sous le titre, pas de marge en trop à la fin */
+.section {
     padding: 48px 0;
 }
 
-.pourquoi h1 {
+.section > h1:first-child,
+.section > h2:first-child {
     margin: 0 0 32px;
 }
 
-.pourquoi img {
+.section > h1:first-child + * img,
+.section > h2:first-child + * img,
+.section > h1:first-child + * > p,
+.section > h2:first-child + * > p,
+.section > h1:first-child + * > * > p:first-child,
+.section > h2:first-child + * > * > p:first-child {
     margin-top: 0;
+}
+
+.section > :first-child,
+.section > :first-child > :first-child {
+    margin-top: 0;
+}
+
+.section > :last-child,
+.section > :last-child > :last-child,
+.section > :last-child p:last-child,
+.section > :last-child ul:last-child {
+    margin-bottom: 0;
 }
 
 .pourquoi p {
     margin-bottom: 0;
+}
+
+/* Introduction : 32 px entre le texte, les chiffres clés et le paragraphe suivant */
+.intro > p {
+    margin: 0 0 32px;
+}
+
+.intro img {
+    margin: 0 12px 0 0;
+}
+
+.intro > .flex p {
+    margin-bottom: 0;
+}
+
+.intro > .flex {
+    margin-bottom: 32px;
 }
