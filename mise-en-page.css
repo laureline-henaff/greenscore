@@ -93,3 +93,10 @@ a:link{
 .cta h2 {
     margin-top: 0;
 }
+
+/* Icônes des réseaux sociaux : carrées, sans déformation */
+img.reseau {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
