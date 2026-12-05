@@ -4,7 +4,13 @@
 
 ![Haut de la page d'accueil : menu sur une ligne et titre « Le standard mondial pour les évaluations RSE » sur une photo de rizières en terrasses](captures/accueil-haut.jpg)
 
-[Voir la capture de la page entière](captures/accueil-complete.jpg)
+<p align="center">
+  <img src="captures/mobile-haut.jpg" alt="Haut de la page sur téléphone : logo EcoVadis, bouton Menu et titre sur la photo de rizières" width="300">
+  <br>
+  <em>Version mobile (iPhone 13)</em>
+</p>
+
+[Voir la capture de la page entière (version ordinateur)](captures/accueil-complete.jpg)
 
 ## Le projet
 
