@@ -284,6 +284,15 @@ footer .row {
     }
 }
 
+/* Tablette (769 à 1200 px) : marges sur les côtés des sections,
+   pour que le texte ne touche pas le bord et que les coches des listes restent visibles */
+@media (max-width: 1200px) and (min-width: 769px) {
+    .section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
 /* Écran moyen : les colonnes du pied de page passent sur deux lignes si besoin */
 @media (max-width: 1440px) and (min-width: 769px) {
     footer .row {
