@@ -61,11 +61,11 @@ a:link{
 }
 
 .vert{
-    background-image: url(img/green_checkmark.svg);
+    list-style-image: url(img/green_checkmark.svg);
 }
 
 .orange{
-    list-style-image: url(orange_checkmark.svg);
+    list-style-image: url(img/orange_checkmark.svg);
 }
 
 #menuBas li{
