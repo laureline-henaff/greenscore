@@ -82,8 +82,10 @@ a:link{
     /* Dégradé sombre en haut de l'image pour rendre le titre lisible */
     background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.4) 25%, rgba(0, 0, 0, 0) 55%), url(hero-img.jpg);
     background-size: cover;
-    width: 1600px; 
-    height: 857px;
+    background-position: center;
+    width: 100%;
+    /* 857 px sur grand écran, proportionnelle en dessous, 460 px minimum sur mobile */
+    height: clamp(460px, 53.56vw, 857px);
 }
 
 /* Icônes des réseaux sociaux : carrées, sans déformation */
@@ -167,4 +169,244 @@ footer .row {
     margin: 40px 0 0;
     font-size: 48px;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ============================================================
+   Version mobile et tablette
+   ============================================================ */
+
+/* Bouton « Menu » : caché sur grand écran */
+.menu-toggle,
+.menu-bouton {
+    display: none;
+}
+
+/* En dessous de 1200 px, le menu ne tient plus sur une ligne :
+   logo à gauche, bouton « Menu » à droite, liens dans un panneau déroulant */
+@media (max-width: 1200px) {
+    /* L'en-tête garde sa hauteur : le menu ouvert passe par-dessus la page */
+    nav {
+        position: relative;
+        height: 64px;
+        z-index: 10;
+    }
+
+    .menu-bouton {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: absolute;
+        top: 0;
+        right: 16px;
+        height: 64px;
+        font-weight: 600;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .menu-icone,
+    .menu-icone::before,
+    .menu-icone::after {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background-color: black;
+        border-radius: 1px;
+    }
+
+    .menu-icone {
+        position: relative;
+    }
+
+    .menu-icone::before,
+    .menu-icone::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .menu-icone::before {
+        top: -6px;
+    }
+
+    .menu-icone::after {
+        top: 6px;
+    }
+
+    nav > ul {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        flex-wrap: wrap;
+        min-height: 64px;
+        padding: 0 16px;
+        gap: 0;
+    }
+
+    .menu-toggle:checked ~ ul {
+        padding-bottom: 16px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    nav > ul > li {
+        display: none;
+        padding: 12px 0;
+        text-align: left;
+    }
+
+    nav > ul > li:first-child {
+        display: block;
+        flex: 1 0 auto;
+        padding: 0;
+        line-height: 64px;
+        margin-right: 0;
+    }
+
+    nav > ul > li:nth-last-child(2) {
+        margin-left: 0;
+    }
+
+    /* Menu ouvert : un lien par ligne, puis les deux boutons */
+    .menu-toggle:checked ~ ul > li {
+        display: block;
+        flex: 0 0 100%;
+        border-top: 1px solid #eee;
+    }
+
+    .menu-toggle:checked ~ ul > li:first-child {
+        border-top: none;
+    }
+
+    .menu-toggle:focus-visible + .menu-bouton {
+        outline: 2px solid #00c43c;
+        outline-offset: 4px;
+    }
+}
+
+/* Écran moyen : les colonnes du pied de page passent sur deux lignes si besoin */
+@media (max-width: 1440px) and (min-width: 769px) {
+    footer .row {
+        flex-wrap: wrap;
+        column-gap: 48px;
+        padding: 0 24px;
+    }
+
+    footer .row > ul {
+        flex: 0 0 auto;
+    }
+}
+
+/* Tablette et mobile : colonnes empilées, marges sur les côtés */
+@media (max-width: 768px) {
+    .section,
+    footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #hero h1 {
+        margin-top: 32px;
+        padding: 0 16px;
+        font-size: 30px;
+        line-height: 1.25;
+    }
+
+    .section > h1:first-child,
+    .section > h2:first-child {
+        font-size: 26px;
+        line-height: 1.25;
+    }
+
+    /* Introduction : chiffres clés sur plusieurs lignes si besoin */
+    .intro > .flex {
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .intro > .flex > div {
+        margin-left: 0 !important;
+    }
+
+    /* « Pourquoi EcoVadis ? », « Nos clients », évaluations, actualités : une colonne */
+    .pourquoi > div,
+    .clients,
+    .evaluations > .flex,
+    .actualites > .flex {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .clients {
+        gap: 16px;
+    }
+
+    /* Colonne étroite : texte aligné à gauche, plus lisible que justifié */
+    .justifie {
+        text-align: left;
+    }
+
+    .pourquoi > div > div,
+    .evaluations > .flex > div,
+    .actualites > .flex > div {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .pourquoi h2,
+    .evaluations h2 {
+        font-size: 20px;
+    }
+
+    .pourquoi img {
+        margin-bottom: 8px;
+    }
+
+    /* Listes à coches : texte aligné à gauche, à côté des coches */
+    .evaluations ul {
+        text-align: left;
+        padding-left: 24px;
+    }
+
+    .actualites p {
+        margin: 8px 0;
+    }
+
+    /* Zone verte : boutons l'un sous l'autre si la place manque */
+    .cta-boutons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    /* Pied de page : une colonne, alignée à gauche */
+    footer .row {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    footer .row ul {
+        margin: 16px 0;
+    }
+
+    footer h2 {
+        font-size: 18px;
+    }
+
+    footer p br {
+        display: none;
+    }
+
+    .mentions {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    /* Les séparateurs restent en place (ils séparent les liens) mais deviennent invisibles */
+    .mentions .vertical-line {
+        height: 0;
+        margin: 0;
+        border: none;
+    }
 }

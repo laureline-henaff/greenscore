@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/ico" href="img/logoEcovadis.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +57,8 @@
 <body>
     <div id="hero">
         <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-bouton"><span class="menu-icone" aria-hidden="true"></span>Menu</label>
             <ul>
                 <li>
                     EcoVadis
@@ -148,7 +151,7 @@
                 </p>
             </div>
         </div>
-        <div class="section">
+        <div class="section evaluations">
             <h2>Les évaluations EcoVadis</h2>
             <div class="flex">
                 <div>
@@ -180,7 +183,7 @@
                 </div>
             </div>
         </div>
-        <div class="section" style="background-color: #F5F5F5;">
+        <div class="section actualites" style="background-color: #F5F5F5;">
             <h2>Dernières actualités</h2>
             <div class="flex">
                 <div>
@@ -208,7 +211,7 @@
         <div class="section cta" style="background-color: #01C43D;">
             <h2 style="color: white;">Prêt(e) à commencer&nbsp;?</h2>
             <p style="color: white;">Je souhaite&nbsp;:</p>
-            <div>
+            <div class="cta-boutons">
                 <button class="btn" href="https://www.google.fr" target="_blank" style="background-color: white; color: #01C43D">Évaluer mes partenaires commerciaux</button>
                 <button class="btn" href="https://www.google.fr" target="_blank" style="background-color: #FEB402; color: white;">Évaluer mon entreprise</button>
             </div>
@@ -267,7 +270,7 @@
                 <li>Nous contacter</li>
             </ul>
         </div>
-        <div class="flex">Copyright © EcoVadis <span class="vertical-line"></span>
+        <div class="flex mentions">Copyright © EcoVadis <span class="vertical-line"></span>
             Conditions générales d’utilisation <span class="vertical-line"></span>
             Confidentialité des données <span class="vertical-line"></span>
             Mentions légales</div>
