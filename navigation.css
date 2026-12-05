@@ -94,3 +94,35 @@ nav ul {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
 }
+
+/* En-tête : tous les éléments sur une seule ligne */
+nav > ul {
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+nav > ul > li {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0 12px;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+nav > ul > li:first-child {
+    font-weight: 700;
+    font-size: 1.2em;
+    color: #00c43c;
+}
+
+/* Logo à gauche, liens au centre, boutons groupés à droite */
+nav > ul > li:first-child {
+    margin-right: auto;
+}
+
+nav > ul > li:nth-last-child(2) {
+    margin-left: auto;
+}
