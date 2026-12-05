@@ -4,11 +4,20 @@
 
 ![Haut de la page d'accueil : menu sur une ligne et titre « Le standard mondial pour les évaluations RSE » sur une photo de rizières en terrasses](captures/accueil-haut.jpg)
 
-<p align="center">
-  <img src="captures/mobile-haut.jpg" alt="Haut de la page sur téléphone : logo EcoVadis, bouton Menu et titre sur la photo de rizières" width="300">
-  <br>
-  <em>Version mobile (iPhone 13)</em>
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="captures/tablette-haut.jpg" alt="Haut de la page sur tablette en paysage : logo EcoVadis, bouton Menu et titre sur la photo de rizières" height="360">
+      <br>
+      <em>Version tablette (iPad mini, paysage)</em>
+    </td>
+    <td align="center">
+      <img src="captures/mobile-haut.jpg" alt="Haut de la page sur téléphone : logo EcoVadis, bouton Menu et titre sur la photo de rizières" height="360">
+      <br>
+      <em>Version mobile (iPhone 13)</em>
+    </td>
+  </tr>
+</table>
 
 [Voir la capture de la page entière (version ordinateur)](captures/accueil-complete.jpg)
 
