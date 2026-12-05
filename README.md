@@ -30,7 +30,8 @@ Le nom résume le sujet de la page : attribuer un **score** de performance **dur
 ├── mise-en-page.css   # en-tête, bandeau, images, pied de page
 ├── typographie.css    # polices, titres et textes (non lié à la page)
 ├── hero-img.jpg       # image du bandeau d'accueil
-└── img/               # logos, icônes et pictogrammes
+├── img/               # logos, icônes et pictogrammes
+└── captures/          # captures d'écran de la page finale
 ```
 
 ## Lancer le projet
