@@ -115,3 +115,20 @@ footer .row {
 .clients {
     gap: 48px;
 }
+
+/* « Pourquoi EcoVadis ? » : 48 px en haut et en bas, 32 px sous le titre */
+.pourquoi {
+    padding: 48px 0;
+}
+
+.pourquoi h1 {
+    margin: 0 0 32px;
+}
+
+.pourquoi img {
+    margin-top: 0;
+}
+
+.pourquoi p {
+    margin-bottom: 0;
+}
