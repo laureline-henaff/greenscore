@@ -1,0 +1,47 @@
+name: Check static site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check local assets referenced by index.html
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          asset_attributes = {"img": "src", "link": "href", "script": "src"}
+          root = Path.cwd()
+          missing = set()
+
+          class AssetParser(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  reference = dict(attrs).get(asset_attributes.get(tag))
+                  if not reference:
+                      return
+
+                  url = urlsplit(reference)
+                  if url.scheme or url.netloc or not url.path:
+                      return
+
+                  path = unquote(url.path).lstrip("/")
+                  if not (root / path).is_file():
+                      missing.add(reference)
+
+          AssetParser().feed((root / "index.html").read_text(encoding="utf-8"))
+          if missing:
+              raise SystemExit("Missing local assets:\n" + "\n".join(sorted(missing)))
+          print("All local assets referenced by index.html exist.")
+          PY
