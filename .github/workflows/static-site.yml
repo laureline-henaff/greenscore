@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -45,3 +48,100 @@ jobs:
               raise SystemExit("Missing local assets:\n" + "\n".join(sorted(missing)))
           print("All local assets referenced by index.html exist.")
           PY
+
+  update-checkout:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: check-assets
+    runs-on: ubuntu-latest
+    concurrency:
+      group: update-checkout
+    env:
+      WORKFLOW_PATH: .github/workflows/static-site.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check for a newer actions/checkout release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/actions/checkout/releases/latest --jq .tag_name)
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Unexpected actions/checkout release tag: $tag" >&2
+            exit 1
+          fi
+          sha=$(gh api "repos/actions/checkout/commits/$tag" --jq .sha)
+          python3 - "$tag" "$sha" <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          tag, sha = sys.argv[1:]
+          if not re.fullmatch(r"[0-9a-f]{40}", sha):
+              raise SystemExit("Expected a full commit SHA for the checkout release.")
+
+          path = Path(os.environ["WORKFLOW_PATH"])
+          workflow = path.read_text(encoding="utf-8")
+          pattern = re.compile(
+              r"^([ \t]*- uses: actions/checkout@)([0-9a-f]{40}) # (v[0-9]+\.[0-9]+\.[0-9]+)$",
+              re.MULTILINE,
+          )
+          pins = list(pattern.finditer(workflow))
+          if len(pins) != 2 or pins[0].groups()[1:] != pins[1].groups()[1:]:
+              raise SystemExit("Expected matching checkout pins in both jobs.")
+
+          current_sha, current_tag = pins[0].groups()[1:]
+          latest_version = tuple(map(int, tag[1:].split(".")))
+          current_version = tuple(map(int, current_tag[1:].split(".")))
+          if latest_version <= current_version:
+              if tag == current_tag and sha != current_sha:
+                  raise SystemExit(f"The upstream tag {tag} no longer points to the pinned commit.")
+              print(f"actions/checkout is already at {current_tag}.")
+              raise SystemExit(0)
+
+          updated = pattern.sub(lambda pin: f"{pin[1]}{sha} # {tag}", workflow)
+          path.write_text(updated, encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"tag={tag}", file=output)
+          PY
+
+      - name: Open a checkout update pull request
+        if: steps.release.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.CHECKOUT_UPDATE_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set the CHECKOUT_UPDATE_TOKEN repository secret to publish workflow updates."
+            exit 1
+          fi
+
+          branch="automation/checkout-$RELEASE_TAG"
+          title="Update actions/checkout to $RELEASE_TAG"
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --state all --limit 1 --json number --jq length)
+          if [[ "$existing" != 0 ]]; then
+            echo "A pull request already exists for $RELEASE_TAG."
+            exit 0
+          fi
+
+          gh auth setup-git
+          remote_ref="refs/heads/$branch"
+          remote_branch=$(git ls-remote --heads origin "$remote_ref")
+          if [[ -n "$remote_branch" ]]; then
+            git fetch --no-tags origin "$remote_ref"
+            git show "FETCH_HEAD:$WORKFLOW_PATH" | cmp - "$WORKFLOW_PATH"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- "$WORKFLOW_PATH"
+            git commit -m "$title"
+            git push origin "HEAD:$remote_ref"
+          fi
+
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+            --title "$title" \
+            --body "Updates the pinned checkout commit in both jobs. Release: https://github.com/actions/checkout/releases/tag/$RELEASE_TAG"
